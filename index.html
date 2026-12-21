@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CATALoGUE — ресейл брендовой одежды и обуви</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container header-row">
+            <a href="#top" class="logo">CATAL<span>o</span>GUE</a>
+            <nav>
+                <ul class="menu">
+                    <li><a href="#catalog">Каталог</a></li>
+                    <li><a href="#clientReviews">Отзывы</a></li>
+                    <li><a href="#sell">Сдать вещь</a></li>
+                    <li><a href="#auth">Аккаунт</a></li>
+                    <li><a href="#contacts">Контакты</a></li>
+                </ul>
+            </nav>
+            <a class="btn btn-small" href="#cart">Корзина (<span id="cartCount">0</span>)</a>
+            <button id="themeBtn" class="btn btn-small" type="button">Тёмная тема</button>
+        </div>
+    </header>
+
+    <main id="top">
+        <section class="hero" data-view="catalog">
+            <div class="container">
+                <h1>Оригинальные бренды по честной цене</h1>
+                <p>Проверяем подлинность, описываем состояние и отправляем по всей России.</p>
+                <a class="btn" href="#catalog">Смотреть каталог</a>
+            </div>
+        </section>
+
+        <section class="container info" data-view="catalog">
+            <div>
+                <h2>Как это работает</h2>
+                <ol>
+                    <li>Выберите вещь в каталоге.</li>
+                    <li>Оставьте заявку или напишите нам.</li>
+                    <li>Мы проверим подлинность и отправим заказ.</li>
+                </ol>
+            </div>
+            <div>
+                <h2>Почему мы</h2>
+                <ul>
+                    <li>Только оригинальные вещи</li>
+                    <li>Честное описание состояния</li>
+                    <li>Возврат в течение 7 дней</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="catalog" class="container" data-view="catalog">
+            <h2>Каталог</h2>
+            <div id="adminBar" class="admin-bar hidden">
+                <button id="openAdd" class="btn btn-small" type="button">+ Добавить новый товар</button>
+            </div>
+            <div class="filters">
+                <input type="text" id="search" placeholder="Поиск по названию или бренду...">
+                <select id="season">
+                    <option value="all">Все сезоны</option>
+                    <option value="Лето">Лето</option>
+                    <option value="Демисезон">Демисезон</option>
+                    <option value="Зима">Зима</option>
+                </select>
+                <select id="sort">
+                    <option value="def">Без сортировки</option>
+                    <option value="new">Новинки</option>
+                    <option value="priceAsc">Цена: по возрастанию</option>
+                    <option value="priceDesc">Цена: по убыванию</option>
+                    <option value="name">По названию</option>
+                </select>
+                <input type="number" id="priceMin" placeholder="Цена от, ₽" min="0">
+                <input type="number" id="priceMax" placeholder="Цена до, ₽" min="0">
+                <label class="check"><input type="checkbox" id="inStock"> Только в наличии</label>
+            </div>
+            <p id="count" class="muted"></p>
+            <div id="results" class="grid"></div>
+        </section>
+
+        <section id="cart" class="container" data-view="cart">
+            <h2>Корзина</h2>
+            <div id="cartList"></div>
+            <p id="cartTotal" class="price"></p>
+            <form id="orderForm" class="form hidden" action="#" method="POST">
+                <fieldset>
+                    <legend>Оформление заказа</legend>
+                    <label for="oCity">Город *</label>
+                    <input type="text" id="oCity" placeholder="Москва" required>
+                    <label for="oAddr">Адрес доставки *</label>
+                    <input type="text" id="oAddr" placeholder="ул. Ленина, д. 1, кв. 1" required>
+                    <p class="label-text">Способ доставки</p>
+                    <label class="check"><input type="radio" name="delivery" value="СДЭК" checked> СДЭК</label>
+                    <label class="check"><input type="radio" name="delivery" value="Почта России"> Почта России</label>
+                    <label class="check"><input type="radio" name="delivery" value="Самовывоз"> Самовывоз</label>
+                    <label for="oPay">Оплата</label>
+                    <select id="oPay"><option>Картой онлайн</option><option>Наличными при получении</option></select>
+                </fieldset>
+                <button class="btn" type="submit">Оформить заказ</button>
+            </form>
+            <p id="orderMsg" class="error"></p>
+        </section>
+
+        <section id="clientReviews" class="container" data-view="reviews">
+            <h2>Отзывы клиентов</h2>
+            <button id="reloadBtn" class="btn btn-small" type="button">Обновить отзывы</button>
+            <p id="reviewsCount" class="muted"></p>
+            <div id="loader" class="loader"><div class="spinner"></div><span>Загрузка данных...</span></div>
+            <p id="error" class="error"></p>
+            <div id="localReviews" class="grid"></div>
+            <p id="reviewNote" class="muted"></p>
+            <form id="reviewForm" class="form hidden">
+                <label for="rText">Ваш отзыв *</label>
+                <textarea id="rText" rows="3" maxlength="300" placeholder="Расскажите о покупке" required></textarea>
+                <label for="rRating">Оценка</label>
+                <select id="rRating">
+                    <option value="5">5 — отлично</option>
+                    <option value="4">4 — хорошо</option>
+                    <option value="3">3 — нормально</option>
+                    <option value="2">2 — плохо</option>
+                    <option value="1">1 — ужасно</option>
+                </select>
+                <button class="btn" type="submit">Отправить отзыв</button>
+            </form>
+        </section>
+
+        <section id="sell" class="container" data-view="sell">
+            <h2>Сдать вещь на продажу</h2>
+            <form id="sellForm" class="form" action="#" method="POST">
+                <fieldset>
+                    <legend>Контактная информация</legend>
+                    <label for="name">Ваше имя *</label>
+                    <input type="text" id="name" name="name" placeholder="Иван Петров" required minlength="2">
+                    <label for="email">Электронная почта *</label>
+                    <input type="email" id="email" name="email" placeholder="example@mail.com" required>
+                    <label for="phone">Телефон *</label>
+                    <input type="tel" id="phone" name="phone" placeholder="+7 900 000-00-00" required>
+                </fieldset>
+                <fieldset>
+                    <legend>О вещи</legend>
+                    <label for="brand">Бренд и модель *</label>
+                    <input type="text" id="brand" name="brand" placeholder="Nike Air Max 90" required>
+                    <label for="category">Категория</label>
+                    <select id="category" name="category">
+                        <option>Кроссовки</option>
+                        <option>Куртки</option>
+                        <option>Худи и свитшоты</option>
+                        <option>Аксессуары</option>
+                    </select>
+                    <p class="label-text">Состояние</p>
+                    <label class="check"><input type="radio" name="state" value="new" checked> Новое</label>
+                    <label class="check"><input type="radio" name="state" value="good"> Хорошее</label>
+                    <label class="check"><input type="radio" name="state" value="used"> Б/у со следами носки</label>
+                    <label for="comment">Описание</label>
+                    <textarea id="comment" name="comment" rows="3" maxlength="300" placeholder="Размер, дефекты, комплектация"></textarea>
+                    <label for="photos">Фото вещи (до 4 штук)</label>
+                    <input type="file" id="photos" name="photos" accept="image/*" multiple>
+                    <div id="preview" class="thumbs"></div>
+                </fieldset>
+                <label class="check"><input type="checkbox" required> Согласен на обработку персональных данных *</label>
+                <button class="btn" type="submit">Отправить заявку</button>
+                <p id="formMsg" class="success"></p>
+            </form>
+        </section>
+
+        <section id="auth" class="container" data-view="account">
+            <h2>Аккаунт</h2>
+            <div id="guest" class="two">
+                <form id="loginForm" class="form">
+                    <fieldset>
+                        <legend>Вход</legend>
+                        <label for="logEmail">Email</label>
+                        <input type="email" id="logEmail" required>
+                        <label for="logPass">Пароль</label>
+                        <input type="password" id="logPass" required>
+                    </fieldset>
+                    <button class="btn" type="submit">Войти</button>
+                </form>
+                <form id="regForm" class="form">
+                    <fieldset>
+                        <legend>Регистрация</legend>
+                        <label for="regName">Имя</label>
+                        <input type="text" id="regName" minlength="2" required>
+                        <label for="regEmail">Email</label>
+                        <input type="email" id="regEmail" required>
+                        <label for="regPass">Пароль (от 6 символов)</label>
+                        <input type="password" id="regPass" minlength="6" required>
+                    </fieldset>
+                    <button class="btn" type="submit">Зарегистрироваться</button>
+                </form>
+            </div>
+            <div id="userBox" class="form hidden">
+                <p id="userInfo"></p>
+                <ul id="profileInfo" class="profile"></ul>
+                <h3>Мои заказы</h3>
+                <div id="myOrders"></div>
+                <h3>Избранное</h3>
+                <div id="myFavs" class="grid"></div>
+                <h3>Мои заявки на сдачу</h3>
+                <div id="myRequests"></div>
+                <button id="logoutBtn" class="btn btn-small" type="button">Выйти</button>
+            </div>
+            <p id="authMsg" class="error"></p>
+        </section>
+
+        <section id="admin" class="container hidden" data-view="account">
+            <h2>Заказы и заявки</h2>
+            <h3>Заказы</h3>
+            <div id="adminOrders"></div>
+            <h3>Заявки на сдачу вещей</h3>
+            <div id="adminRequests"></div>
+        </section>
+    </main>
+
+    <footer id="contacts" class="footer">
+        <div class="container">
+            <h2>Контакты</h2>
+            <ul>
+                <li>Email: <a href="mailto:shop@catalogue.ru">shop@catalogue.ru</a></li>
+                <li>Телефон: <a href="tel:+79000000000">+7 (900) 000-00-00</a></li>
+                <li><a href="https://t.me" target="_blank">Наш Telegram</a> |
+                    <a href="https://vk.com" target="_blank">ВКонтакте</a></li>
+            </ul>
+            <p>© 2026 CATALoGUE</p>
+        </div>
+    </footer>
+
+    <dialog id="prodDialog">
+        <form id="addForm" class="form">
+                <fieldset>
+                    <legend>Товар (добавление и правка)</legend>
+                    <label for="pName">Название</label>
+                    <input type="text" id="pName" required>
+                    <label for="pBrand">Бренд</label>
+                    <input type="text" id="pBrand" required>
+                    <label for="pSeason">Сезон</label>
+                    <select id="pSeason"><option>Лето</option><option>Демисезон</option><option>Зима</option></select>
+                    <label for="pPrice">Цена, ₽</label>
+                    <input type="number" id="pPrice" min="1" required>
+                    <label for="pSize">Размер</label>
+                    <input type="text" id="pSize" placeholder="42 / M">
+                    <label for="pCond">Состояние</label>
+                    <select id="pCond"><option>Новое</option><option selected>Отличное</option><option>Хорошее</option><option>Не указано</option></select>
+                    <label for="pDesc">Описание</label>
+                    <textarea id="pDesc" rows="2" maxlength="200"></textarea>
+                    <label for="pPhoto">Фото товара</label>
+                    <input type="file" id="pPhoto" accept="image/*">
+                    <div id="pPreview" class="thumbs"></div>
+                    <label class="check"><input type="checkbox" id="pStock" checked> В наличии</label>
+                </fieldset>
+                <button id="addBtn" class="btn" type="submit">Добавить</button>
+                <button id="prodCancel" class="btn btn-ghost" type="button">Отмена</button>
+            </form>
+    </dialog>
+
+    <dialog id="modal">
+        <div id="modalBody"></div>
+        <button id="modalClose" class="btn btn-small" type="button">Закрыть</button>
+    </dialog>
+
+    <script src="script.js"></script>
+</body>
+</html>
